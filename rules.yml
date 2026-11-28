@@ -105,6 +105,11 @@ Cloudflare:
     - pages.dev
     - r2.dev
 
+CSUST:
+  policy: DIRECT
+  keyword:
+    - csust
+
 Discord:
   policy: PROXY
   keyword:
