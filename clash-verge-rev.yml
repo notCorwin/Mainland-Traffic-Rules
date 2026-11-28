@@ -1,3 +1,5 @@
+ipv6: true
+
 proxy-groups:
   - name: PROXY
     type: select
@@ -10,12 +12,13 @@ dns:
   listen: ':53'
   enhanced-mode: fake-ip
   fake-ip-range: '198.18.0.1/16'
+  fake-ip-range6: 'fc00::/18'
   fake-ip-filter-mode: blacklist
   prefer-h3: false
   respect-rules: true
   use-hosts: false
   use-system-hosts: false
-  ipv6: false
+  ipv6: true
   fake-ip-filter:
     - '+.lan'
     - '+.local'
