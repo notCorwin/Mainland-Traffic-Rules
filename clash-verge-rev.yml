@@ -1,0 +1,47 @@
+proxy-groups:
+  - name: PROXY
+    type: select
+    include-all: true
+    filter: '新加坡'
+    url: http://cp.cloudflare.com/generate_204
+
+dns:
+  enable: true
+  listen: ':53'
+  enhanced-mode: fake-ip
+  fake-ip-range: '198.18.0.1/16'
+  fake-ip-filter-mode: blacklist
+  prefer-h3: false
+  respect-rules: true
+  use-hosts: false
+  use-system-hosts: false
+  ipv6: false
+  fake-ip-filter:
+    - '+.lan'
+    - '+.local'
+    - '+.arpa'
+    - 'localhost'
+    - 'localhost.localdomain'
+    - 'time.*.com'
+    - 'ntp.*.com'
+    - '+.pool.ntp.org'
+    - '+.csust.edu.cn'
+  default-nameserver:
+    - 'https://223.5.5.5/dns-query#DIRECT'
+  nameserver:
+    - 'https://1.1.1.1/dns-query#PROXY'
+  proxy-server-nameserver:
+    - 'https://223.5.5.5/dns-query#DIRECT'
+  direct-nameserver:
+    - 'https://1.1.1.1/dns-query#PROXY'
+  direct-nameserver-follow-policy: true
+  nameserver-policy:
+    '+.csust.edu.cn': 'https://10.255.255.25/dns-query#DIRECT'
+  fallback:
+    - 'https://1.1.1.1/dns-query#PROXY'
+
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  mmdb: https://github.com/notCorwin/Geo-Country/releases/latest/download/GeoLite2-Country.mmdb

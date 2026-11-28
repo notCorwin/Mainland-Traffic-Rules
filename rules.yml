@@ -1,0 +1,740 @@
+Alibaba:
+  policy: DIRECT
+  keyword:
+    - alibaba
+    - alipay
+    - taobao
+    - alicdn
+    - aliyun
+    - alimama
+    - alipan
+    - dingtalk
+    - youku
+    - cainiao
+    - fliggy
+    - yuque
+    - gaode
+    - goofish
+    - qwen
+    - tongyi
+    - mmstat
+    - tbcdn
+    - ucweb
+  suffix:
+    - tmall.com
+    - amap.com
+    - ele.me
+    - 1688.com
+
+Amazon:
+  policy: PROXY
+  keyword:
+    - amazon
+    - primevideo
+  suffix:
+    - cloudfront.net
+
+Anthropic / Claude:
+  policy: PROXY
+  keyword:
+    - anthropic
+    - claude
+
+Apple:
+  policy: DIRECT
+  keyword:
+    - apple
+    - icloud
+    - mzstatic
+    - aaplimg
+  suffix:
+    - apzones.com
+    - me.com
+
+Azure:
+  policy: PROXY
+  keyword:
+    - azure
+  suffix:
+    - windows.net
+
+Baidu:
+  policy: DIRECT
+  keyword:
+    - baidu
+    - bdstatic
+    - bdimg
+    - bcebos
+
+Bilibili:
+  policy: DIRECT
+  keyword:
+    - bilibili
+    - bilivideo
+    - hdslb
+    - biliapi
+    - biligame
+  suffix:
+    - b23.tv
+    - acgvideo.com
+
+ByteDance:
+  policy: DIRECT
+  keyword:
+    - douyin
+    - zijie
+    - bytedance
+    - toutiao
+    - feishu
+    - volcengine
+    - volccdn
+    - doubao
+    - jianying
+    - bytegoofy
+  suffix:
+    - bytegecko.com
+    - ndcpp.com
+    - amemv.com
+
+Cloudflare:
+  policy: PROXY
+  keyword:
+    - cloudflare
+  suffix:
+    - workers.dev
+    - pages.dev
+    - r2.dev
+
+Discord:
+  policy: PROXY
+  keyword:
+    - discord
+
+Disney+:
+  policy: PROXY
+  keyword:
+    - disneyplus
+    - bamgrid
+    - dssott
+
+Dropbox:
+  policy: PROXY
+  keyword:
+    - dropbox
+
+GitHub:
+  policy: PROXY
+  keyword:
+    - github
+  suffix:
+    - ghcr.io
+    - ghe.com
+    - dependabot.com
+    - gh.io
+    - git.io
+    - repo.new
+  domain:
+    - default.exp-tas.com
+  wildcard:
+    - "productionresultssa*.blob.core.windows.net"
+
+Google:
+  policy: PROXY
+  keyword:
+    - google
+    - gstatic
+    - youtube
+    - ytimg
+    - ggpht
+    - gmail
+    - deepmind
+    - firebase
+    - chromium
+    - doubleclick
+  suffix:
+    - youtu.be
+    - g.co
+    - goo.gl
+    - gvt1.com
+    - gvt2.com
+    - 1e100.net
+    - appspot.com
+    - android.com
+
+Huawei:
+  policy: DIRECT
+  keyword:
+    - huawei
+    - dbankcdn
+    - harmonyos
+  suffix:
+    - hicloud.com
+    - vmall.com
+
+Immersive Translate:
+  policy: DIRECT
+  keyword:
+    - immersivetranslate
+
+JD:
+  policy: DIRECT
+  keyword:
+    - jingdong
+    - jdcloud
+    - 360buy
+  suffix:
+    - jd.com
+
+Kuaishou:
+  policy: DIRECT
+  keyword:
+    - kuaishou
+    - kwimgs
+    - yximgs
+
+LinkedIn:
+  policy: PROXY
+  keyword:
+    - linkedin
+  suffix:
+    - licdn.com
+
+Meituan:
+  policy: DIRECT
+  keyword:
+    - meituan
+    - dianping
+    - sankuai
+    - dpfile
+
+Meta:
+  policy: PROXY
+  keyword:
+    - facebook
+    - fbcdn
+    - fbsbx
+    - instagram
+    - whatsapp
+  suffix:
+    - fb.com
+    - fb.me
+    - threads.net
+    - threads.com
+
+Microsoft:
+  policy: PROXY
+  keyword:
+    - onedrive
+    - sharepoint
+    - copilot
+    - visualstudio
+    - vscode
+    - nuget
+
+NetEase:
+  policy: DIRECT
+  keyword:
+    - netease
+    - youdao
+    - lofter
+  suffix:
+    - 163.com
+    - 126.net
+    - 127.net
+
+Netflix:
+  policy: PROXY
+  keyword:
+    - netflix
+    - nflxvideo
+    - nflximg
+    - nflxext
+    - nflxso
+
+OpenAI / GPT:
+  policy: PROXY
+  keyword:
+    - openai
+    - chatgpt
+  suffix:
+    - oaistatic.com
+    - oaiusercontent.com
+    - oaistatsig.com
+    - sora.com
+    - livekit.cloud
+
+PayPal:
+  policy: PROXY
+  keyword:
+    - paypal
+
+Pinduoduo:
+  policy: DIRECT
+  keyword:
+    - pinduoduo
+    - pddpic
+    - yangkeduo
+
+Pinterest:
+  policy: PROXY
+  keyword:
+    - pinterest
+    - pinimg
+
+Pixiv:
+  policy: PROXY
+  keyword:
+    - pixiv
+    - pximg
+
+Reddit:
+  policy: PROXY
+  keyword:
+    - reddit
+  suffix:
+    - redd.it
+
+Spotify:
+  policy: PROXY
+  keyword:
+    - spotify
+  suffix:
+    - scdn.co
+    - spoti.fi
+
+Stripe:
+  policy: PROXY
+  keyword:
+    - stripe
+
+Telegram:
+  policy: PROXY
+  keyword:
+    - telegram
+    - telesco
+    - tdesktop
+  suffix:
+    - t.me
+    - telegra.ph
+
+Tencent:
+  policy: DIRECT
+  keyword:
+    - tencent
+    - weixin
+    - wechat
+    - tenpay
+    - qcloud
+    - gtimg
+    - qpic
+    - qlogo
+    - qzone
+    - wegame
+    - qqmail
+    - qqmusic
+    - dnspod
+  suffix:
+    - qq.com
+    - idqqimg.com
+
+TikTok:
+  policy: PROXY
+  keyword:
+    - tiktok
+    - byteoversea
+    - muscdn
+    - ibytedtos
+    - ibyteimg
+    - isnssdk
+    - sgsnssdk
+    - ttwstatic
+  suffix:
+    - musical.ly
+
+Twitch:
+  policy: PROXY
+  keyword:
+    - twitch
+    - ttvnw
+    - jtvnw
+
+Weibo:
+  policy: DIRECT
+  keyword:
+    - weibo
+    - sinaimg
+    - sinajs
+  suffix:
+    - sina.com.cn
+    - sina.cn
+
+Wikimedia:
+  policy: PROXY
+  keyword:
+    - wikipedia
+    - wikimedia
+    - wiktionary
+    - wikidata
+    - mediawiki
+
+X / Twitter:
+  policy: PROXY
+  keyword:
+    - twitter
+  suffix:
+    - x.com
+    - twimg.com
+    - t.co
+    - cms-twdigitalassets.com
+    - periscope.tv
+    - pscp.tv
+    - tweetdeck.com
+    - twitpic.com
+    - twtrdns.net
+    - twttr.com
+    - twttr.net
+    - twvid.com
+    - vine.co
+
+xAI / Grok:
+  policy: PROXY
+  keyword:
+    - grok
+  suffix:
+    - x.ai
+
+Xiaohongshu:
+  policy: DIRECT
+  keyword:
+    - xiaohongshu
+    - xhscdn
+
+Xiaomi:
+  policy: DIRECT
+  keyword:
+    - xiaomi
+    - miui
+    - mijia
+    - mi-img
+  suffix:
+    - mi.com
+    - miwifi.com
+
+Zhihu:
+  policy: DIRECT
+  keyword:
+    - zhihu
+    - zhimg
+
+AI Services:
+  policy: PROXY
+  Perplexity:
+    keyword:
+      - perplexity
+
+  Cursor:
+    keyword:
+      - cursor
+
+  Hugging Face:
+    keyword:
+      - huggingface
+
+  Midjourney:
+    keyword:
+      - midjourney
+
+  OpenRouter:
+    keyword:
+      - openrouter
+
+  Mistral:
+    keyword:
+      - mistral
+
+  ElevenLabs:
+    keyword:
+      - elevenlabs
+
+  Windsurf / Codeium:
+    keyword:
+      - windsurf
+      - codeium
+
+China AI:
+  policy: DIRECT
+  DeepSeek:
+    keyword:
+      - deepseek
+
+  Moonshot / Kimi:
+    suffix:
+      - moonshot.cn
+      - kimi.com
+
+  Zhipu:
+    keyword:
+      - zhipuai
+    suffix:
+      - bigmodel.cn
+
+  MiniMax:
+    keyword:
+      - minimaxi
+
+  SiliconFlow:
+    keyword:
+      - siliconflow
+
+  ModelScope:
+    keyword:
+      - modelscope
+
+  iFlytek:
+    keyword:
+      - iflytek
+      - xfyun
+
+China Services:
+  policy: DIRECT
+  iQiyi:
+    keyword:
+      - qiyi
+
+  Douban:
+    keyword:
+      - douban
+
+  Didi:
+    keyword:
+      - didiglobal
+      - didichuxing
+      - xiaojukeji
+      - udache
+
+  Travel:
+    keyword:
+      - ctrip
+      - qunar
+    suffix:
+      - 12306.cn
+
+  Kingsoft / WPS:
+    keyword:
+      - wpscdn
+      - kingsoft
+      - ksyun
+      - kdocs
+
+  Dev & Community:
+    keyword:
+      - gitee
+      - csdn
+      - juejin
+      - cnblogs
+      - oschina
+      - npmmirror
+
+Developer & Cloud:
+  policy: PROXY
+  Vercel:
+    keyword:
+      - vercel
+
+  Netlify:
+    keyword:
+      - netlify
+
+  Supabase:
+    keyword:
+      - supabase
+
+  Fastly:
+    keyword:
+      - fastly
+
+  jsDelivr:
+    keyword:
+      - jsdelivr
+
+  Stack Overflow:
+    keyword:
+      - stackoverflow
+      - stackexchange
+      - serverfault
+
+  Package & CDN:
+    keyword:
+      - npmjs
+      - pythonhosted
+      - rubygems
+      - packagist
+      - gravatar
+
+  Cloud Providers:
+    keyword:
+      - digitalocean
+      - heroku
+      - vultr
+      - linode
+      - hetzner
+      - oraclecloud
+
+  Dev Tools:
+    keyword:
+      - tailscale
+      - hashicorp
+      - terraform
+      - jetbrains
+      - datadog
+      - algolia
+
+Productivity & SaaS:
+  policy: PROXY
+  Notion:
+    keyword:
+      - notion
+
+  Figma:
+    keyword:
+      - figma
+
+  Slack:
+    keyword:
+      - slack
+
+  Raycast:
+    keyword:
+      - raycast
+
+  Obsidian:
+    keyword:
+      - obsidian
+
+  Password & Privacy:
+    keyword:
+      - 1password
+      - bitwarden
+      - proton
+
+  Language:
+    keyword:
+      - grammarly
+      - deepl
+
+  Auth:
+    keyword:
+      - auth0
+      - okta
+
+News & Media:
+  policy: PROXY
+  Publications:
+    keyword:
+      - nytimes
+      - bloomberg
+      - reuters
+      - theguardian
+      - economist
+
+  Platforms:
+    keyword:
+      - substack
+      - patreon
+      - vimeo
+      - soundcloud
+      - sndcdn
+      - quora
+      - tumblr
+      - goodreads
+      - fandom
+      - bsky
+
+Fraud Detection Service:
+  policy: PROXY
+  DataDome:
+    keyword:
+      - datadome
+    suffix:
+      - captcha-delivery.com
+
+  Arkose Labs:
+    keyword:
+      - arkoselabs
+      - funcaptcha
+
+  hCaptcha:
+    keyword:
+      - hcaptcha
+
+  reCAPTCHA:
+    keyword:
+      - recaptcha
+
+  Sift:
+    keyword:
+      - sift
+
+  PerimeterX / HUMAN:
+    keyword:
+      - perimeterx
+      - px-cdn
+      - px-cloud
+      - pxchk
+      - humansecurity
+
+  Fingerprint:
+    keyword:
+      - fingerprintjs
+      - fpjs
+      - fpnpmcdn
+
+  ThreatMetrix:
+    keyword:
+      - online-metrix
+
+  Forter:
+    keyword:
+      - forter
+
+  Riskified:
+    keyword:
+      - riskified
+
+  Signifyd:
+    keyword:
+      - signifyd
+
+  Kount:
+    keyword:
+      - kount
+
+  Imperva:
+    keyword:
+      - imperva
+      - incapsula
+
+  KYC Verification:
+    keyword:
+      - withpersona
+      - sumsub
+      - onfido
+
+  Other Captcha:
+    keyword:
+      - friendlycaptcha
+      - mtcaptcha
+
+Private:
+  policy: DIRECT
+  no-resolve: true
+  ip-cidr:
+    - 127.0.0.0/8
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 169.254.0.0/16
+  ip-cidr6:
+    - "::1/128"
+    - "FC00::/7"
+    - "FE80::/10"

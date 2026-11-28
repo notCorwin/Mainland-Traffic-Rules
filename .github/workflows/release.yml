@@ -1,0 +1,64 @@
+name: Release Configs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "rules.yml"
+      - "clash-verge-rev.yml"
+      - "shadowrocket.conf"
+      - "scripts/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-configs
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --no-cache-dir pyyaml
+
+      - name: Build configuration files
+        run: python scripts/build.py --summary-file dist/release-notes.md
+
+      - name: Append build summary
+        run: cat dist/release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create Release and clean up old Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          TAG="v$(date -u +'%Y.%m.%d-%H%M%S')"
+
+          gh release create "$TAG" \
+            dist/clash-verge-rev.yml \
+            dist/shadowrocket.conf \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --notes-file dist/release-notes.md \
+            --latest
+
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | while IFS= read -r old_tag; do
+            if [[ -n "$old_tag" && "$old_tag" != "$TAG" ]]; then
+              echo "Deleting old release: $old_tag"
+              gh release delete "$old_tag" --yes --cleanup-tag
+            fi
+          done
