@@ -307,6 +307,49 @@ Spotify:
     - scdn.co
     - spoti.fi
 
+Steam:
+  Download & CN:
+    policy: DIRECT
+    domain:
+      - steamcdn-a.akamaihd.net
+      - lv.queniujq.cn
+      - xz.pphimalayanrt.com
+    suffix:
+      - steamcontent.com
+      - steamserver.net
+      - steamchina.com
+      - cm.steampowered.com
+      - steampowered.com.8686c.com
+      - steamstatic.com.8686c.com
+      - dl.steam.clngaa.com
+      - st.dl.bscstorage.net
+      - st.dl.eccdnx.com
+      - st.dl.pinyuncloud.com
+      - client-update.queniuqe.com
+      - gstore.val.manlaxy.com
+      - wmsjsteam.com
+      - csgo.wmsj.cn
+      - dota2.wmsj.cn
+      - csgo.com.cn
+      - dota2.com.cn
+  Store & Community:
+    policy: PROXY
+    domain:
+      - steamcommunity-a.akamaihd.net
+      - steamstore-a.akamaihd.net
+      - steamuserimages-a.akamaihd.net
+    suffix:
+      - steampowered.com
+      - steamcommunity.com
+      - steamstatic.com
+      - steamusercontent.com
+      - steam-chat.com
+      - steam-api.com
+      - steamgames.com
+      - steamdeck.com
+      - valvesoftware.com
+      - s.team
+
 Stripe:
   policy: PROXY
   keyword:

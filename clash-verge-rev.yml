@@ -1,5 +1,3 @@
-ipv6: true
-
 proxy-groups:
   - name: PROXY
     type: select
