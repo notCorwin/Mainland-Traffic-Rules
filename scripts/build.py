@@ -50,6 +50,12 @@ class RuleEntry:
             parts.append("no-resolve")
         return ",".join(parts)
 
+    def format_provider_line(self) -> str:
+        parts = [self.rule_type, self.value]
+        if self.no_resolve and self.rule_type in IP_RULE_TYPES:
+            parts.append("no-resolve")
+        return ",".join(parts)
+
 
 def collect_rules(
     node: Any,
@@ -139,33 +145,61 @@ def format_yaml_rule_item(rule_line: str) -> str:
     return f"  - {rule_line}"
 
 
-def build_clash_config(template: str, rules: list[RuleEntry]) -> str:
-    lines = [template.rstrip(), "", "rules:"]
-    current_group: str | None = None
-    for entry in rules:
-        if entry.group != current_group:
-            lines.append(f"  # {entry.group}")
-            current_group = entry.group
-        lines.append(format_yaml_rule_item(entry.format_line()))
+def build_clash_rule_provider(rules: list[RuleEntry], policy: str) -> str:
+    filtered = [entry for entry in rules if entry.policy == policy]
+    if not filtered:
+        content = "payload: []\n"
+    else:
+        lines = ["payload:"]
+        current_group: str | None = None
+        for entry in filtered:
+            if entry.group != current_group:
+                lines.append(f"  # {entry.group}")
+                current_group = entry.group
+            lines.append(format_yaml_rule_item(entry.format_provider_line()))
+        lines.append("")
+        content = "\n".join(lines)
 
-    lines.extend(
-        [
-            "  # Fallback",
-            "  - GEOIP,CN,DIRECT",
-            "  - MATCH,PROXY",
-            "",
-        ]
-    )
-    content = "\n".join(lines)
-
-    # Validate generated YAML
     parsed = yaml.safe_load(content)
-    if not isinstance(parsed, dict) or not isinstance(parsed.get("rules"), list):
-        raise ValueError("Generated Clash config failed YAML validation")
-    expected_count = len(rules) + 2
-    if len(parsed["rules"]) != expected_count:
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("payload"), list):
+        raise ValueError(f"Generated Clash rule-provider for {policy} failed YAML validation")
+    if len(parsed["payload"]) != len(filtered):
         raise ValueError(
-            f"Generated Clash config rule count mismatch: {len(parsed['rules'])} != {expected_count}"
+            f"Generated Clash rule-provider ({policy}) rule count mismatch: "
+            f"{len(parsed['payload'])} != {len(filtered)}"
+        )
+
+    return content
+
+
+def validate_clash_config(template: str, rules: list[RuleEntry]) -> str:
+    content = template.rstrip() + "\n"
+    parsed = yaml.safe_load(content)
+    if not isinstance(parsed, dict):
+        raise ValueError("Clash config must be a YAML mapping")
+    providers = parsed.get("rule-providers")
+    if not isinstance(providers, dict) or not providers:
+        raise ValueError("Clash config must define non-empty 'rule-providers'")
+    config_rules = parsed.get("rules")
+    if not isinstance(config_rules, list) or not config_rules:
+        raise ValueError("Clash config must define non-empty 'rules'")
+
+    policies_in_rules = {r.policy for r in rules}
+    referenced_policies: set[str] = set()
+    for item in config_rules:
+        if isinstance(item, str) and item.startswith("RULE-SET,"):
+            parts = item.split(",")
+            if len(parts) >= 3:
+                provider_name, target_policy = parts[1], parts[2]
+                if provider_name not in providers:
+                    raise ValueError(f"RULE-SET references unknown provider '{provider_name}'")
+                referenced_policies.add(target_policy)
+
+    missing_policies = policies_in_rules - referenced_policies
+    if missing_policies:
+        raise ValueError(
+            f"Clash config is missing RULE-SET entries for policies present in rules.yml: "
+            f"{sorted(missing_policies)}"
         )
 
     return content
@@ -216,7 +250,9 @@ def build_summary(rules: list[RuleEntry]) -> str:
             [
                 "",
                 "### Direct Downloads",
-                f"- Clash Verge Rev: `{base_url}/clash-verge-rev.yml`",
+                f"- Clash Verge Rev (Global Extension Config): `{base_url}/clash-verge-rev.yml`",
+                f"- Clash Rule Provider (`DIRECT`): `{base_url}/direct.yaml`",
+                f"- Clash Rule Provider (`PROXY`): `{base_url}/proxy.yaml`",
                 f"- Shadowrocket: `{base_url}/shadowrocket.conf`",
             ]
         )
@@ -235,15 +271,20 @@ def main() -> None:
     clash_template = CLASH_TEMPLATE_PATH.read_text(encoding="utf-8")
     shadowrocket_template = SHADOWROCKET_TEMPLATE_PATH.read_text(encoding="utf-8")
 
-    clash_output = build_clash_config(clash_template, rules)
+    clash_output = validate_clash_config(clash_template, rules)
+    direct_provider_output = build_clash_rule_provider(rules, "DIRECT")
+    proxy_provider_output = build_clash_rule_provider(rules, "PROXY")
     shadowrocket_output = build_shadowrocket_config(shadowrocket_template, rules)
 
     args.dist.mkdir(parents=True, exist_ok=True)
-    clash_out_path = args.dist / "clash-verge-rev.yml"
-    sr_out_path = args.dist / "shadowrocket.conf"
-
-    clash_out_path.write_text(clash_output, encoding="utf-8")
-    sr_out_path.write_text(shadowrocket_output, encoding="utf-8")
+    outputs = [
+        (args.dist / "clash-verge-rev.yml", clash_output),
+        (args.dist / "direct.yaml", direct_provider_output),
+        (args.dist / "proxy.yaml", proxy_provider_output),
+        (args.dist / "shadowrocket.conf", shadowrocket_output),
+    ]
+    for path, content in outputs:
+        path.write_text(content, encoding="utf-8")
 
     summary = build_summary(rules)
     if args.summary_file is not None:
@@ -251,7 +292,8 @@ def main() -> None:
         args.summary_file.write_text(summary, encoding="utf-8")
 
     print(summary.rstrip())
-    print(f"\nWritten:\n  - {clash_out_path}\n  - {sr_out_path}")
+    written_list = "\n".join(f"  - {path}" for path, _ in outputs)
+    print(f"\nWritten:\n{written_list}")
 
 
 if __name__ == "__main__":

@@ -45,3 +45,27 @@ geo-auto-update: true
 geo-update-interval: 24
 geox-url:
   mmdb: https://github.com/notCorwin/Geo-Country/releases/latest/download/GeoLite2-Country.mmdb
+
+rule-providers:
+  mainland-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://github.com/notCorwin/Mainland-Traffic-Rules/releases/latest/download/direct.yaml
+    path: ./ruleset/mainland-direct.yaml
+    interval: 86400
+    proxy: PROXY
+  mainland-proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://github.com/notCorwin/Mainland-Traffic-Rules/releases/latest/download/proxy.yaml
+    path: ./ruleset/mainland-proxy.yaml
+    interval: 86400
+    proxy: PROXY
+
+rules:
+  - RULE-SET,mainland-direct,DIRECT
+  - RULE-SET,mainland-proxy,PROXY
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY

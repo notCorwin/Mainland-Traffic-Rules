@@ -50,6 +50,8 @@ jobs:
 
           gh release create "$TAG" \
             dist/clash-verge-rev.yml \
+            dist/direct.yaml \
+            dist/proxy.yaml \
             dist/shadowrocket.conf \
             --target "$GITHUB_SHA" \
             --title "$TAG" \
