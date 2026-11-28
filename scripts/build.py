@@ -217,6 +217,7 @@ def build_shadowrocket_config(template: str, rules: list[RuleEntry]) -> str:
     lines.extend(
         [
             "# Fallback",
+            "DOMAIN-SUFFIX,cn,DIRECT",
             "GEOIP,CN,DIRECT",
             "FINAL,PROXY",
             "",
@@ -237,7 +238,7 @@ def build_summary(rules: list[RuleEntry]) -> str:
         lines.append(f"- **Commit**: `{sha}`")
     lines.append(f"- **Updated**: {now_utc}")
     lines.append(
-        f"- **Rules**: {len(rules)} custom rules (+ `GEOIP,CN,DIRECT` & fallback) — "
+        f"- **Rules**: {len(rules)} custom rules (+ `.cn` / `GEOIP,CN` & fallback) — "
         f"`PROXY`: {by_policy.get('PROXY', 0)}, `DIRECT`: {by_policy.get('DIRECT', 0)}"
     )
     type_parts = ", ".join(f"`{t}`: {by_type[t]}" for _, t in RULE_TYPE_MAP if by_type[t])

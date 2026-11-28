@@ -312,7 +312,6 @@ Steam:
     policy: DIRECT
     domain:
       - steamcdn-a.akamaihd.net
-      - lv.queniujq.cn
       - xz.pphimalayanrt.com
     suffix:
       - steamcontent.com
@@ -328,10 +327,6 @@ Steam:
       - client-update.queniuqe.com
       - gstore.val.manlaxy.com
       - wmsjsteam.com
-      - csgo.wmsj.cn
-      - dota2.wmsj.cn
-      - csgo.com.cn
-      - dota2.com.cn
   Store & Community:
     policy: PROXY
     domain:
@@ -412,9 +407,6 @@ Weibo:
     - weibo
     - sinaimg
     - sinajs
-  suffix:
-    - sina.com.cn
-    - sina.cn
 
 Wikimedia:
   policy: PROXY
@@ -517,14 +509,11 @@ China AI:
 
   Moonshot / Kimi:
     suffix:
-      - moonshot.cn
       - kimi.com
 
   Zhipu:
     keyword:
       - zhipuai
-    suffix:
-      - bigmodel.cn
 
   MiniMax:
     keyword:
@@ -564,8 +553,6 @@ China Services:
     keyword:
       - ctrip
       - qunar
-    suffix:
-      - 12306.cn
 
   Kingsoft / WPS:
     keyword:
