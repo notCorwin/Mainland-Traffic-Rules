@@ -1,3 +1,14 @@
+1Password:
+  policy: PROXY
+  keyword:
+    - 1password
+    - agilebits
+  suffix:
+    - 1infra.net
+    - onepassword.com
+  domain:
+    - api.pwnedpasswords.com
+
 Alibaba:
   policy: DIRECT
   keyword:
@@ -648,7 +659,6 @@ Productivity & SaaS:
 
   Password & Privacy:
     keyword:
-      - 1password
       - bitwarden
       - proton
 
