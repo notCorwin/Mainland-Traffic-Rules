@@ -21,12 +21,23 @@ dns:
     - '+.lan'
     - '+.local'
     - '+.arpa'
-    - 'localhost'
-    - 'localhost.localdomain'
-    - 'time.*.com'
-    - 'ntp.*.com'
-    - '+.pool.ntp.org'
+    - '+.localhost'
+    - '+.localdomain'
     - '+.csust.edu.cn'
+    - '+.ts.net'
+    - 'captive.apple.com'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+    - 'time.*.com'
+    - 'time.*.apple.com'
+    - 'time.*.edu.cn'
+    - 'ntp.*.com'
+    - '+.ntp.org.cn'
+    - '+.pool.ntp.org'
+    - 'stun.*.*'
+    - 'stun.*.*.*'
+    - 'localhost.ptlogin2.qq.com'
+    - 'localhost.sec.qq.com'
   default-nameserver:
     - 'https://223.5.5.5/dns-query#DIRECT'
   nameserver:
@@ -35,7 +46,7 @@ dns:
     - 'https://1.1.1.1/dns-query#PROXY'
   direct-nameserver-follow-policy: true
   nameserver-policy:
-    '+.csust.edu.cn': 'https://10.255.255.25/dns-query#DIRECT'
+    '+.csust.edu.cn': '10.255.255.25#DIRECT'
     '+.cn': 'https://223.5.5.5/dns-query#DIRECT'
   fallback:
     - 'https://1.1.1.1/dns-query#PROXY'
