@@ -7,7 +7,7 @@ proxy-groups:
 
 dns:
   enable: true
-  listen: ':53'
+  listen: '127.0.0.1:1053'
   enhanced-mode: fake-ip
   fake-ip-range: '198.18.0.1/16'
   fake-ip-range6: 'fc00::/18'
@@ -31,8 +31,6 @@ dns:
     - 'https://223.5.5.5/dns-query#DIRECT'
   nameserver:
     - 'https://1.1.1.1/dns-query#PROXY'
-  proxy-server-nameserver:
-    - 'https://223.5.5.5/dns-query#DIRECT'
   direct-nameserver:
     - 'https://1.1.1.1/dns-query#PROXY'
   direct-nameserver-follow-policy: true
@@ -42,7 +40,7 @@ dns:
   fallback:
     - 'https://1.1.1.1/dns-query#PROXY'
 
-geodata-mode: true
+geodata-mode: false
 geo-auto-update: true
 geo-update-interval: 24
 geox-url:
