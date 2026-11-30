@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - "rules.yml"
-      - "clash-verge-rev.yml"
       - "shadowrocket.conf"
       - "scripts/**"
       - ".github/workflows/release.yml"
@@ -49,9 +48,6 @@ jobs:
           TAG="v$(date -u +'%Y.%m.%d-%H%M%S')"
 
           gh release create "$TAG" \
-            dist/clash-verge-rev.yml \
-            dist/direct.yaml \
-            dist/proxy.yaml \
             dist/shadowrocket.conf \
             --target "$GITHUB_SHA" \
             --title "$TAG" \

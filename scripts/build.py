@@ -18,7 +18,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "rules.yml"
-CLASH_TEMPLATE_PATH = ROOT / "clash-verge-rev.yml"
 SHADOWROCKET_TEMPLATE_PATH = ROOT / "shadowrocket.conf"
 DEFAULT_DIST_DIR = ROOT / "dist"
 
@@ -45,12 +44,6 @@ class RuleEntry:
 
     def format_line(self) -> str:
         parts = [self.rule_type, self.value, self.policy]
-        if self.no_resolve and self.rule_type in IP_RULE_TYPES:
-            parts.append("no-resolve")
-        return ",".join(parts)
-
-    def format_provider_line(self) -> str:
-        parts = [self.rule_type, self.value]
         if self.no_resolve and self.rule_type in IP_RULE_TYPES:
             parts.append("no-resolve")
         return ",".join(parts)
@@ -137,73 +130,6 @@ def parse_rules_file(path: Path) -> list[RuleEntry]:
     return deduped
 
 
-def format_yaml_rule_item(rule_line: str) -> str:
-    if any(ch in rule_line for ch in ("*", ":", "#", "'", '"')):
-        escaped = rule_line.replace("'", "''")
-        return f"  - '{escaped}'"
-    return f"  - {rule_line}"
-
-
-def build_clash_rule_provider(rules: list[RuleEntry], policy: str) -> str:
-    filtered = [entry for entry in rules if entry.policy == policy]
-    if not filtered:
-        content = "payload: []\n"
-    else:
-        lines = ["payload:"]
-        current_group: str | None = None
-        for entry in filtered:
-            if entry.group != current_group:
-                lines.append(f"  # {entry.group}")
-                current_group = entry.group
-            lines.append(format_yaml_rule_item(entry.format_provider_line()))
-        lines.append("")
-        content = "\n".join(lines)
-
-    parsed = yaml.safe_load(content)
-    if not isinstance(parsed, dict) or not isinstance(parsed.get("payload"), list):
-        raise ValueError(f"Generated Clash rule-provider for {policy} failed YAML validation")
-    if len(parsed["payload"]) != len(filtered):
-        raise ValueError(
-            f"Generated Clash rule-provider ({policy}) rule count mismatch: "
-            f"{len(parsed['payload'])} != {len(filtered)}"
-        )
-
-    return content
-
-
-def validate_clash_config(template: str, rules: list[RuleEntry]) -> str:
-    content = template.rstrip() + "\n"
-    parsed = yaml.safe_load(content)
-    if not isinstance(parsed, dict):
-        raise ValueError("Clash config must be a YAML mapping")
-    providers = parsed.get("rule-providers")
-    if not isinstance(providers, dict) or not providers:
-        raise ValueError("Clash config must define non-empty 'rule-providers'")
-    config_rules = parsed.get("rules")
-    if not isinstance(config_rules, list) or not config_rules:
-        raise ValueError("Clash config must define non-empty 'rules'")
-
-    policies_in_rules = {r.policy for r in rules}
-    referenced_policies: set[str] = set()
-    for item in config_rules:
-        if isinstance(item, str) and item.startswith("RULE-SET,"):
-            parts = item.split(",")
-            if len(parts) >= 3:
-                provider_name, target_policy = parts[1], parts[2]
-                if provider_name not in providers:
-                    raise ValueError(f"RULE-SET references unknown provider '{provider_name}'")
-                referenced_policies.add(target_policy)
-
-    missing_policies = policies_in_rules - referenced_policies
-    if missing_policies:
-        raise ValueError(
-            f"Clash config is missing RULE-SET entries for policies present in rules.yml: "
-            f"{sorted(missing_policies)}"
-        )
-
-    return content
-
-
 def build_shadowrocket_config(template: str, rules: list[RuleEntry]) -> str:
     lines = [template.rstrip(), "", "[Rule]"]
     current_group: str | None = None
@@ -250,9 +176,6 @@ def build_summary(rules: list[RuleEntry]) -> str:
             [
                 "",
                 "### Direct Downloads",
-                f"- Clash Verge Rev (Global Extension Config): `{base_url}/clash-verge-rev.yml`",
-                f"- Clash Rule Provider (`DIRECT`): `{base_url}/direct.yaml`",
-                f"- Clash Rule Provider (`PROXY`): `{base_url}/proxy.yaml`",
                 f"- Shadowrocket: `{base_url}/shadowrocket.conf`",
             ]
         )
@@ -262,25 +185,17 @@ def build_summary(rules: list[RuleEntry]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Clash Verge Rev & Shadowrocket configs from rules.yml")
+    parser = argparse.ArgumentParser(description="Build Shadowrocket config from rules.yml")
     parser.add_argument("--dist", type=Path, default=DEFAULT_DIST_DIR, help="Output directory")
     parser.add_argument("--summary-file", type=Path, default=None, help="Optional Markdown summary output path")
     args = parser.parse_args()
 
     rules = parse_rules_file(RULES_PATH)
-    clash_template = CLASH_TEMPLATE_PATH.read_text(encoding="utf-8")
     shadowrocket_template = SHADOWROCKET_TEMPLATE_PATH.read_text(encoding="utf-8")
-
-    clash_output = validate_clash_config(clash_template, rules)
-    direct_provider_output = build_clash_rule_provider(rules, "DIRECT")
-    proxy_provider_output = build_clash_rule_provider(rules, "PROXY")
     shadowrocket_output = build_shadowrocket_config(shadowrocket_template, rules)
 
     args.dist.mkdir(parents=True, exist_ok=True)
     outputs = [
-        (args.dist / "clash-verge-rev.yml", clash_output),
-        (args.dist / "direct.yaml", direct_provider_output),
-        (args.dist / "proxy.yaml", proxy_provider_output),
         (args.dist / "shadowrocket.conf", shadowrocket_output),
     ]
     for path, content in outputs:
