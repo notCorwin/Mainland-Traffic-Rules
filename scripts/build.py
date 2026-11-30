@@ -30,10 +30,9 @@ RULE_TYPE_MAP = (
     ("suffix", "DOMAIN-SUFFIX"),
     ("keyword", "DOMAIN-KEYWORD"),
     ("ip-cidr", "IP-CIDR"),
-    ("ip-cidr6", "IP-CIDR6"),
 )
 RULE_KEYS = {k for k, _ in RULE_TYPE_MAP}
-IP_RULE_TYPES = {"IP-CIDR", "IP-CIDR6"}
+IP_RULE_TYPES = {"IP-CIDR"}
 
 
 @dataclass(frozen=True)
